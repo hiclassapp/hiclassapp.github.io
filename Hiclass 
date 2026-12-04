@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>های‌کلاس | HiClass</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root { --primary: #0ea5e9; --accent: #f59e0b; --bg: #f0f4f8; --surface: #ffffff; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0; --danger: #ef4444; --sticker1: '✨'; --sticker2: '🚀'; }
+body[data-theme="gta"] { --primary: #ff1e8f; --accent: #00d9ff; --bg: #170023; --surface: #280a3d; --text: #fff0f8; --text-muted: #d4a8e8; --border: #4d1e6b; --sticker1: '🌴'; --sticker2: '🏎️'; }
+body[data-theme="mono"] { --primary: #94a3b8; --accent: #cbd5e1; --bg: #202326; --surface: #2a2e32; --text: #f3f4f4; --text-muted: #b0b7bb; --border: #454c51; --sticker1: '◼️'; --sticker2: '◻️'; }
+body[data-theme="kitty"] { --primary: #ff69b4; --accent: #ffb6c1; --bg: #fff0f5; --surface: #ffffff; --text: #4a2c3a; --text-muted: #a08090; --border: #ffd1dc; --sticker1: '🎀'; --sticker2: '🐱'; }
+body[data-theme="batman"] { --primary: #fbbf24; --accent: #6b7280; --bg: #111827; --surface: #1f2937; --text: #f9fafb; --text-muted: #9ca3af; --border: #374151; --sticker1: '🦇'; --sticker2: '🌙'; }
+body.dark { --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --text-muted: #94a3b8; --border: #334155; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); font-family: 'Vazirmatn', Tahoma, sans-serif; padding-bottom: 80px; transition: 0.3s; overflow-x: hidden; }
+body[dir="ltr"] { direction: ltr; }
+body[dir="ltr"] header, body[dir="ltr"] .section-title, body[dir="ltr"] .hero { text-align: left; }
+
+/* Stickers Background */
+body::before { content: var(--sticker1); position: fixed; top: 10%; left: 5%; font-size: 60px; opacity: 0.05; pointer-events: none; z-index: -1; transform: rotate(-20deg); }
+body::after { content: var(--sticker2); position: fixed; bottom: 15%; right: 5%; font-size: 80px; opacity: 0.05; pointer-events: none; z-index: -1; transform: rotate(15deg); }
+
+header { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; }
+.logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; color: #fff; font-size: 22px; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3); }
+.actions { display: flex; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 18px; cursor: pointer; display: grid; place-items: center; transition: 0.2s; }
+.icon-btn:active { transform: scale(0.9); }
+
+.page { display: none; padding: 16px; max-width: 800px; margin: 0 auto; animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.page.active { display: block; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.hero { background: linear-gradient(135deg, var(--primary), #8b5cf6); color: white; padding: 24px; border-radius: 20px; margin-bottom: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3); }
+.hero::after { content: '✨'; position: absolute; left: -10px; bottom: -20px; font-size: 100px; opacity: 0.15; transition: 0.5s; }
+.hero:hover::after { transform: scale(1.2) rotate(20deg); }
+.hero h1 { font-size: 22px; margin-bottom: 8px; font-weight: 900; }
+.hero p { font-size: 13px; opacity: 0.9; line-height: 1.6; max-width: 85%; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+.card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.card:active { transform: scale(0.95); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.card-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--bg); transition: 0.3s; }
+.card:hover .card-icon { transform: scale(1.1) rotate(5deg); }
+.card-title { font-size: 13px; font-weight: 700; }
+.card-desc { font-size: 10px; color: var(--text-muted); }
+
+.section-title { display: flex; justify-content: space-between; align-items: center; margin: 24px 4px 12px; font-size: 16px; font-weight: 900; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+.panel h3 { font-size: 15px; margin-bottom: 12px; font-weight: 900; }
+.input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; outline: none; margin-bottom: 8px; transition: 0.2s; }
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1); }
+.btn { padding: 12px 20px; border-radius: 12px; background: var(--primary); color: white; border: none; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; transition: 0.2s; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2); }
+.btn:active { transform: scale(0.97); }
+.btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+
+/* Chart */
+.chart-wrap { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.bar { flex: 1; background: var(--primary); border-radius: 6px 6px 0 0; min-height: 4px; position: relative; transition: height 0.5s; opacity: 0.8; }
+.bar:hover { opacity: 1; }
+.bar span { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: bold; color: var(--text-muted); }
+.chart-labels { display: flex; gap: 8px; margin-top: 8px; }
+.chart-labels span { flex: 1; text-align: center; font-size: 10px; color: var(--text-muted); font-weight: bold; }
+.streak-box { background: linear-gradient(45deg, #f59e0b, #ef4444); color: white; padding: 16px; border-radius: 16px; text-align: center; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3); }
+.streak-box h4 { font-size: 14px; }
+.streak-box .fire { font-size: 32px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* Advanced Google Sheet Planner */
+.sheet-container { overflow-x: auto; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+.sheet-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; min-width: 500px; }
+.sheet-table th, .sheet-table td { border: 1px solid var(--border); padding: 10px 6px; }
+.sheet-table th { background: var(--bg); font-weight: 900; position: sticky; top: 0; }
+.sheet-table td input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+.sheet-progress { font-size: 10px; color: var(--primary); font-weight: bold; }
+
+/* Bottom Nav */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 15px rgba(0,0,0,0.03); }
+.nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 10px; font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.nav-item.active { color: var(--primary); transform: translateY(-3px); }
+.nav-item span { font-size: 20px; transition: 0.2s; }
+.nav-item.active span { transform: scale(1.1); }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 100; padding: 16px; }
+.modal.show { display: grid; }
+.modal-content { background: var(--surface); width: 100%; max-width: 500px; border-radius: 24px; padding: 24px; max-height: 90vh; overflow-y: auto; animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.toast { position: fixed; bottom: 90px; left: 50%; transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 30px; font-size: 12px; font-weight: bold; opacity: 0; transition: 0.3s; z-index: 200; pointer-events: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+canvas { width: 100%; background: #fff; border-radius: 12px; touch-action: none; }
+
+/* Periodic Table */
+.ptable { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ptable-element { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 4px; text-align: center; font-size: 10px; cursor: pointer; transition: 0.2s; }
+.ptable-element:hover { border-color: var(--primary); background: var(--surface); }
+.ptable-element b { display: block; font-size: 16px; color: var(--primary); margin-bottom: 2px; }
+.el-info { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 12px; animation: pop 0.3s; }
+.el-info.show { display: block; }
+.el-info h4 { color: var(--primary); font-size: 18px; margin-bottom: 8px; }
+.el-info p { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+
+/* Timer Dashboard */
+.timer-dash { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.timer-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+.timer-stat h5 { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+.timer-stat div { font-size: 18px; font-weight: 900; color: var(--primary); }
+
+/* Check-in Modal */
+.check-in-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; place-items: center; z-index: 1000; padding: 20px; }
+.check-in-modal.show { display: grid; }
+.check-in-box { background: var(--surface); padding: 24px; border-radius: 20px; text-align: center; max-width: 350px; width: 100%; }
+</style>
+</head>
+<body data-theme="aurora" dir="rtl">
+
+<!-- Onboarding Modal -->
+<div class="modal" id="onboardingModal">
+  <div class="modal-content" style="text-align:center;">
+    <div class="logo-icon" style="margin:0 auto 16px; width:70px; height:70px; font-size:36px;">🎓</div>
+    <h2 style="font-size:22px; margin-bottom:8px;" data-i18n="welcome">به های‌کلاس خوش اومدی!</h2>
+    <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;" data-i18n="welcome_sub">دوست داری چی صدات کنیم؟</p>
+    <input class="input" id="onboardName" placeholder="اسم یا یوزرنیم..." style="text-align:center;">
+    <button class="btn" onclick="saveName()" data-i18n="start">شروع کنیم</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><div class="logo-icon">🎓</div>HiClass</div>
+  <div class="actions">
+    <button class="icon-btn" onclick="toggleDark()" id="darkBtn">🌙</button>
+    <button class="icon-btn" onclick="go('settings')">⚙️</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <h1 id="greeting" data-i18n="greeting">سلام! 👋</h1>
+      <p data-i18n="hero_desc">به نسل جدید ابزارهای مطالعه خوش اومدی. اینجا همه‌چیز برای یک درس خوندن هوشمند آماده‌ست.</p>
+    </div>
+    
+    <!-- Streak -->
+    <div class="streak-box" id="streakBox" style="display:none;">
+      <div>
+        <h4 data-i18n="streak_title">زنجیره مطالعه تو</h4>
+        <p style="font-size:11px; opacity:0.9;" data-i18n="streak_sub">امروز هم به هدفت نزدیک شدی!</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="fire">🔥</div>
+        <div style="font-size:14px; font-weight:900;" id="streakDays">۰ روز</div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2 data-i18n="main_tools">ابزارهای اصلی</h2></div>
+    <div class="grid grid-3">
+      <div class="card" onclick="openTool('timer')"><div class="card-icon" style="color:#f59e0b">⏱️</div><div class="card-title" data-i18n="tool_timer">تایمر مطالعه</div></div>
+      <div class="card" onclick="openTool('calculator')"><div class="card-icon" style="color:#0ea5e9">🧮</div><div class="card-title" data-i18n="tool_calc">ماشین‌حساب</div></div>
+      <div class="card" onclick="go('planner')"><div class="card-icon" style="color:#8b5cf6">📅</div><div class="card-title" data-i18n="nav_planner">برنامه‌ریز</div></div>
+      <div class="card" onclick="openTool('memory')"><div class="card-icon" style="color:#10b981">🧠</div><div class="card-title" data-i18n="tool_memory">بازی حافظه</div></div>
+      <div class="card" onclick="openTool('paint')"><div class="card-icon" style="color:#ec4899">🎨</div><div class="card-title" data-i18n="tool_paint">تخته سیاه</div></div>
+      <div class="card" onclick="openTool('periodic')"><div class="card-icon" style="color:#f43f5e">🧪</div><div class="card-title" data-i18n="tool_periodic">جدول تناوبی</div></div>
+    </div>
+    
+    <div class="section-title"><h2 data-i18n="study_status">وضعیت مطالعه</h2><span data-i18n="this_week">این هفته</span></div>
+    <div class="panel">
+      <div class="chart-wrap" id="chartContainer"></div>
+      <div class="chart-labels" id="chartLabels"></div>
+    </div>
+    
+    <div class="section-title"><h2 data-i18n="more_tools">ابزارهای بیشتر</h2></div>
+    <div class="grid" id="toolsGrid"></div>
+  </section>
+
+  <!-- PLANNER -->
+  <section class="page" id="page-planner">
+    <div class="section-title"><h2 data-i18n="nav_planner">برنامه‌ریزی حرفه‌ای</h2></div>
+    <div class="panel">
+      <h3 data-i18n="today_tasks">کارهای امروز</h3>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input class="input" id="taskInput" placeholder="یک هدف..." style="margin:0;" data-i18n-ph="task_ph">
+        <button class="btn" style="width:auto; padding:0 16px;" onclick="addTask()">+</button>
+      </div>
+      <div id="tasksList"></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="routine_title">روتین‌های هفتگی (مثل گوگل شیت)</h3>
+      <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;" data-i18n="routine_desc">عادت‌هایت را بنویس، هر روز تیک بزن و پیشرفت هفتگی را ببین.</p>
+      <div style="display:flex; gap:8px; margin-bottom:16px;">
+        <input class="input" id="routineInput" placeholder="عادت جدید..." style="margin:0;" data-i18n-ph="routine_ph">
+        <button class="btn" style="width:auto; padding:0 16px;" onclick="addRoutine()">+</button>
+      </div>
+      <div class="sheet-container">
+        <table class="sheet-table">
+          <thead><tr><th style="text-align:right; min-width:100px;" data-i18n="habit">عادت</th><th>ش</th><th>ی</th><th>د</th><th>س</th><th>چ</th><th>پ</th><th>ج</th><th data-i18n="progress">پیشرفت</th><th>×</th></tr></thead>
+          <tbody id="routineTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section class="page" id="page-notes">
+    <div class="section-title"><h2 data-i18n="nav_notes">دفتر دیجیتال</h2></div>
+    <div class="panel">
+      <input class="input" id="noteTitle" placeholder="عنوان یادداشت" data-i18n-ph="note_title_ph">
+      <textarea class="input" id="noteText" placeholder="متن خود را بنویسید..." style="min-height:150px; resize:vertical;" data-i18n-ph="note_text_ph"></textarea>
+      <button class="btn" onclick="saveNote()" data-i18n="save_note">ذخیره یادداشت</button>
+    </div>
+    <div class="section-title"><h2 data-i18n="notes_list">یادداشت‌ها</h2></div>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="section-title"><h2 data-i18n="nav_settings">تنظیمات و درباره ما</h2></div>
+    
+    <div class="panel" style="text-align:center;">
+      <div class="logo-icon" style="margin:0 auto 12px; width:60px; height:60px; font-size:30px;">🎓</div>
+      <h3 style="font-size:18px;">های‌کلاس (HiClass)</h3>
+      <p style="font-size:11px; color:var(--text-muted); margin-top:4px;" data-i18n="about_desc">ابزار هوشمند مطالعه و برنامه‌ریزی</p>
+      <p style="font-size:11px; margin-top:8px; font-weight:bold; color:var(--primary);">نسخه ۱.۵.۰</p>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="lang_title">زبان برنامه (Language)</h3>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-ghost" onclick="setLang('fa')" style="border-color:var(--primary);">فارسی</button>
+        <button class="btn btn-ghost" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="theme_title">ظاهر برنامه (تم‌ها)</h3>
+      <div class="grid grid-3" style="margin-top:12px;">
+        <button class="card" onclick="setTheme('aurora')"><div class="card-icon" style="color:#0ea5e9">🌌</div><div class="card-title">آرورا</div></button>
+        <button class="card" onclick="setTheme('gta')"><div class="card-icon" style="color:#ff1e8f">⭐</div><div class="card-title">GTA VI</div></button>
+        <button class="card" onclick="setTheme('kitty')"><div class="card-icon" style="color:#ff69b4">🎀</div><div class="card-title">کیتی</div></button>
+        <button class="card" onclick="setTheme('batman')"><div class="card-icon" style="color:#fbbf24">🦇</div><div class="card-title">بتمن</div></button>
+        <button class="card" onclick="setTheme('mono')"><div class="card-icon" style="color:#94a3b8">◼️</div><div class="card-title">طوسی مشکی</div></button>
+        <button class="card" onclick="setTheme('red')"><div class="card-icon" style="color:#dc2626">🔴</div><div class="card-title">قرمز</div></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="install_title">نصب و راهنما</h3>
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.8; margin-bottom:12px;" data-i18n="install_desc">برای نصب اپ روی گوشی، از منوی مرورگر گزینه "Add to Home Screen" را انتخاب کنید یا از لینک دانلود APK استفاده کنید.</p>
+      <button class="btn btn-ghost" onclick="downloadAPK()" data-i18n="download_apk">دانلود فایل APK</button>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="social_title">ما را دنبال کنید</h3>
+      <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;" data-i18n="social_desc">برای دریافت جدیدترین اخبار و آپدیت‌ها ما را در شبکه‌های اجتماعی دنبال کنید.</p>
+      <div class="grid grid-3" style="margin-top:0;">
+        <a href="https://t.me/HiClass_Official" target="_blank" class="card" style="padding:10px;"><div style="font-size:24px;">✈️</div><div style="font-size:10px; margin-top:4px;">Telegram</div></a>
+        <a href="https://instagram.com/HiClass_Official" target="_blank" class="card" style="padding:10px;"><div style="font-size:24px;">📸</div><div style="font-size:10px; margin-top:4px;">Instagram</div></a>
+        <a href="https://ble.ir/HiClass_Official" target="_blank" class="card" style="padding:10px;"><div style="font-size:24px;">💬</div><div style="font-size:10px; margin-top:4px;">Bale</div></a>
+        <a href="https://eitaa.com/HiClass_Official" target="_blank" class="card" style="padding:10px;"><div style="font-size:24px;">📱</div><div style="font-size:10px; margin-top:4px;">Eitaa</div></a>
+        <a href="https://splus.ir/HiClass_Official" target="_blank" class="card" style="padding:10px;"><div style="font-size:24px;">➕</div><div style="font-size:10px; margin-top:4px;">Soroush</div></a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <button class="btn" onclick="shareApp()" style="margin-bottom:12px;" data-i18n="share_btn">معرفی اپ به دوستان</button>
+      <button class="btn btn-ghost" onclick="resetApp()" style="color:var(--danger);" data-i18n="reset_btn">پاک کردن همه اطلاعات</button>
+      <p style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:16px;">Made by <b>Sipher</b></p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="go('home')"><span>🏠</span><span data-i18n="nav_home">خانه</span></button>
+  <button class="nav-item" data-page="planner" onclick="go('planner')"><span>📅</span><span data-i18n="nav_planner">برنامه</span></button>
+  <button class="nav-item" data-page="notes" onclick="go('notes')"><span>📝</span><span data-i18n="nav_notes">دفتر</span></button>
+  <button class="nav-item" data-page="settings" onclick="go('settings')"><span>⚙️</span><span data-i18n="nav_settings">تنظیمات</span></button>
+</nav>
+
+<div class="modal" id="toolModal">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 id="toolTitle" style="font-size:18px; font-weight:900;">ابزار</h2>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="toolBody"></div>
+  </div>
+</div>
+
+<div class="check-in-modal" id="checkInModal">
+  <div class="check-in-box">
+    <h2 style="font-size:20px; margin-bottom:8px;" data-i18n="checkin_title">آیا هنوز اینجایی؟</h2>
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;" data-i18n="checkin_desc">برای ادامه مطالعه، تایید کن.</p>
+    <button class="btn" style="background:var(--primary); font-size:18px;" onclick="confirmCheckIn()"><span data-i18n="checkin_yes">بله، هستم!</span> (<span id="checkTimer">10</span>)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem('hiclass_'+k)) ?? d } catch { return d } };
+const put = (k, v) => localStorage.setItem('hiclass_'+k, JSON.stringify(v));
+
+const translations = {
+  fa: {
+    welcome: "به های‌کلاس خوش اومدی!", welcome_sub: "دوست داری چی صدات کنیم؟", start: "شروع کنیم",
+    greeting: "سلام! 👋", hero_desc: "به نسل جدید ابزارهای مطالعه خوش اومدی. اینجا همه‌چیز برای یک درس خوندن هوشمند آماده‌ست.",
+    streak_title: "زنجیره مطالعه تو", streak_sub: "امروز هم به هدفت نزدیک شدی!", main_tools: "ابزارهای اصلی",
+    tool_timer: "تایمر مطالعه", tool_calc: "ماشین‌حساب", tool_memory: "بازی حافظه", tool_paint: "تخته سیاه", tool_periodic: "جدول تناوبی",
+    study_status: "وضعیت مطالعه", this_week: "این هفته", more_tools: "ابزارهای بیشتر",
+    nav_home: "خانه", nav_planner: "برنامه", nav_notes: "دفتر", nav_settings: "تنظیمات",
+    today_tasks: "کارهای امروز", task_ph: "یک هدف...", routine_title: "روتین‌های هفتگی", routine_desc: "عادت‌هایت را بنویس، هر روز تیک بزن و پیشرفت هفتگی را ببین.", routine_ph: "عادت جدید...", habit: "عادت", progress: "پیشرفت",
+    note_title_ph: "عنوان یادداشت", note_text_ph: "متن خود را بنویسید...", save_note: "ذخیره یادداشت", notes_list: "یادداشت‌ها",
+    lang_title: "زبان برنامه", theme_title: "ظاهر برنامه (تم‌ها)", install_title: "نصب و راهنما", install_desc: "برای نصب اپ روی گوشی، از منوی مرورگر گزینه Add to Home Screen را انتخاب کنید یا از لینک APK استفاده کنید.", download_apk: "دانلود فایل APK",
+    social_title: "ما را دنبال کنید", social_desc: "برای دریافت اخبار و آپدیت‌ها ما را در شبکه‌های اجتماعی دنبال کنید.", share_btn: "معرفی اپ به دوستان", reset_btn: "پاک کردن همه اطلاعات", about_desc: "ابزار هوشمند مطالعه و برنامه‌ریزی",
+    checkin_title: "آیا هنوز اینجایی؟", checkin_desc: "برای ادامه مطالعه، تایید کن.", checkin_yes: "بله، هستم!",
+    timer_start: "شروع مطالعه", timer_stop: "توقف", timer_subject: "اسم درس (مثلاً: ریاضی)", timer_today: "امروز", timer_month: "این ماه", timer_total: "کل"
+  },
+  en: {
+    welcome: "Welcome to HiClass!", welcome_sub: "What should we call you?", start: "Let's Start",
+    greeting: "Hello! 👋", hero_desc: "Welcome to the new generation of study tools. Everything you need for smart learning is here.",
+    streak_title: "Your Study Streak", streak_sub: "You got closer to your goal today!", main_tools: "Main Tools",
+    tool_timer: "Study Timer", tool_calc: "Calculator", tool_memory: "Memory Game", tool_paint: "Whiteboard", tool_periodic: "Periodic Table",
+    study_status: "Study Status", this_week: "This Week", more_tools: "More Tools",
+    nav_home: "Home", nav_planner: "Planner", nav_notes: "Notes", nav_settings: "Settings",
+    today_tasks: "Today's Tasks", task_ph: "A goal...", routine_title: "Weekly Routines", routine_desc: "Write your habits, check them daily, and see your progress.", routine_ph: "New habit...", habit: "Habit", progress: "Progress",
+    note_title_ph: "Note Title", note_text_ph: "Write your text...", save_note: "Save Note", notes_list: "Notes",
+    lang_title: "App Language", theme_title: "Appearance (Themes)", install_title: "Install & Guide", install_desc: "To install on your phone, select 'Add to Home Screen' from browser menu or use the APK link.", download_apk: "Download APK File",
+    social_title: "Follow Us", social_desc: "Follow us on social media for the latest news and updates.", share_btn: "Share with Friends", reset_btn: "Clear All Data", about_desc: "Smart Study & Planner Tool",
+    checkin_title: "Are you still there?", checkin_desc: "Confirm to continue studying.", checkin_yes: "Yes, I am!",
+    timer_start: "Start Study", timer_stop: "Stop", timer_subject: "Subject (e.g., Math)", timer_today: "Today", timer_month: "This Month", timer_total: "Total"
+  }
+};
+
+let state = {
+  theme: get('theme', 'aurora'), 
+  dark: get('dark', false),
+  lang: get('lang', 'fa'),
+  name: get('name', ''),
+  tasks: get('tasks', []), 
+  routineData: get('routineData', {}),
+  notes: get('notes', []), 
+  studyLog: get('studyLog', {}),
+  streak: get('streak', 0),
+  lastStudyDate: get('lastStudyDate', ''),
+  apkLink: get('apkLink', '#')
+};
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+function toggleDark() { state.dark = !state.dark; put('dark', state.dark); document.body.classList.toggle('dark', state.dark); $('darkBtn').textContent = state.dark ? '☀️' : '🌙'; }
+function setTheme(t) { state.theme = t; put('theme', t); document.body.dataset.theme = t; toast('Theme changed!'); }
+
+function setLang(l) {
+  state.lang = l;
+  put('lang', l);
+  document.body.setAttribute('dir', l === 'fa' ? 'rtl' : 'ltr');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    let key = el.getAttribute('data-i18n');
+    if(translations[l][key]) el.textContent = translations[l][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    let key = el.getAttribute('data-i18n-ph');
+    if(translations[l][key]) el.placeholder = translations[l][key];
+  });
+  updateGreeting();
+  renderTools();
+}
+
+function updateGreeting() {
+  let g = state.lang === 'fa' ? `سلام ${state.name || ''}! 👋` : `Hello ${state.name || ''}! 👋`;
+  $('greeting').textContent = g;
+}
+
+function saveName() {
+  let n = $('onboardName').value.trim();
+  if(!n) return toast('Name required');
+  state.name = n;
+  put('name', n);
+  $('onboardingModal').classList.remove('show');
+  updateGreeting();
+}
+
+function go(p) { 
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active')); 
+  $('page-'+p).classList.add('active'); 
+  document.querySelectorAll('.nav-item').forEach(x => x.classList.toggle('active', x.dataset.page === p)); 
+  if(p === 'home') { drawChart(); checkStreak(); } 
+  window.scrollTo(0,0); 
+}
+
+const toolsList = [
+  { id:'calculator', icon:'🧮', title:'ماشین‌حساب', titleEn:'Calculator', desc:'علمی و دقیق' },
+  { id:'converter', icon:'🔄', title:'مبدل واحد', titleEn:'Converter', desc:'طول، وزن، دما' },
+  { id:'geometry', icon:'📐', title:'هندسه', titleEn:'Geometry', desc:'مساحت و محیط' },
+  { id:'physics', icon:'⚛️', title:'فیزیک', titleEn:'Physics', desc:'سرعت، نیرو، شتاب' },
+  { id:'stopwatch', icon:'⏱️', title:'کرنومتر', titleEn:'Stopwatch', desc:'زمان‌سنج دقیق' },
+  { id:'flashcards', icon:'🗂️', title:'فلش‌کارت', titleEn:'Flashcards', desc:'مرور سریع' },
+  { id:'quadratic', icon:'✖️', title:'معادله درجه ۲', titleEn:'Quadratic', desc:'ریشه‌یابی' },
+  { id:'bmi', icon:'🧍', title:'BMI', titleEn:'BMI', desc:'شاخص توده بدنی' },
+  { id:'pomodoro', icon:'🍅', title:'پومودورو', titleEn:'Pomodoro', desc:'۲۵ دقیقه تمرکز' },
+  { id:'dictionary', icon:'📖', title:'دیکشنری', titleEn:'Dictionary', desc:'لغت‌یاب' },
+  { id:'ruler', icon:'📏', title:'خط‌کش', titleEn:'Ruler', desc:'اندازه‌گیری' }
+];
+
+function renderTools() {
+  $('toolsGrid').innerHTML = toolsList.map(t => `
+    <div class="card" onclick="openTool('${t.id}')">
+      <div class="card-icon">${t.icon}</div>
+      <div class="card-title">${state.lang === 'fa' ? t.title : t.titleEn}</div>
+      <div class="card-desc">${t.desc}</div>
+    </div>
+  `).join('');
+}
+
+function checkStreak() {
+  let today = new Date().toISOString().split('T')[0];
+  if(state.lastStudyDate !== today) {
+    $('streakBox').style.display = 'none';
+  } else {
+    $('streakBox').style.display = 'flex';
+    $('streakDays').textContent = state.streak + (state.lang === 'fa' ? ' روز' : ' Days');
+  }
+}
+
+function drawChart() {
+  let days = []; for(let i=6; i>=0; i--) { let d = new Date(); d.setDate(d.getDate() - i); days.push(d.toISOString().split('T')[0]); }
+  let max = 10;
+  let data = days.map(d => {
+    let total = 0; if(state.studyLog[d]) { for(let s in state.studyLog[d]) total += state.studyLog[d][s]; }
+    if(total > max) max = total; return total;
+  });
+  
+  $('chartContainer').innerHTML = data.map((val, i) => {
+    let pct = (val/max)*100; if(pct < 5) pct = 5;
+    return `<div class="bar" style="height:${pct}%;" title="${val} min">
+      <span>${val?val+'د':''}</span>
+    </div>`;
+  }).join('');
+
+  let dayNames = state.lang === 'fa' ? ['یک','دو','سه','چهار','پنج','جمعه','شنبه'] : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  $('chartLabels').innerHTML = days.map(d => {
+    let dIndex = new Date(d).getDay();
+    return `<span>${dayNames[dIndex]}</span>`;
+  }).join('');
+}
+
+// --- Advanced Study Timer ---
+let timerInterval, timerSeconds = get('timerSeconds', 0), currentSubject = get('currentSubject', ''), startTimestamp = get('startTimestamp', 0), checkInInterval, checkInCountdown = 10;
+let isCheckInActive = false;
+
+function openTimer() {
+  $('toolTitle').textContent = state.lang === 'fa' ? 'تایمر مطالعه' : 'Study Timer';
+  
+  // Calculate stats
+  let todayStr = new Date().toISOString().split('T')[0];
+  let todayMins = 0, monthMins = 0, totalMins = 0;
+  for(let d in state.studyLog) {
+    let dayTotal = 0; for(let s in state.studyLog[d]) dayTotal += state.studyLog[d][s];
+    if(d === todayStr) todayMins = dayTotal;
+    if(d.startsWith(todayStr.slice(0,7))) monthMins += dayTotal;
+    totalMins += dayTotal;
+  }
+
+  $('toolBody').innerHTML = `
+    <div class="timer-dash">
+      <div class="timer-stat"><h5>${translations[state.lang].timer_today}</h5><div>${todayMins}m</div></div>
+      <div class="timer-stat"><h5>${translations[state.lang].timer_month}</h5><div>${monthMins}m</div></div>
+      <div class="timer-stat"><h5>${translations[state.lang].timer_total}</h5><div>${totalMins}m</div></div>
+    </div>
+    <input class="input" id="subjInput" placeholder="${translations[state.lang].timer_subject}" value="${currentSubject}">
+    <div style="font-size:48px; font-weight:900; text-align:center; margin:24px 0; color:var(--primary); font-variant-numeric:tabular-nums;" id="tDisplay">${formatTime(timerSeconds)}</div>
+    <button class="btn" id="tStartBtn" onclick="toggleTimer()">${timerInterval ? translations[state.lang].timer_stop : translations[state.lang].timer_start}</button>
+    <p style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:16px;">Check-in required every 1 hour.</p>
+  `;
+  $('toolModal').classList.add('show');
+  if(timerInterval) { timerSeconds = Math.floor((Date.now() - startTimestamp) / 1000); }
+}
+
+function formatTime(s) {
+  let h = Math.floor(s/3600).toString().padStart(2,'0');
+  let m = Math.floor((s%3600)/60).toString().padStart(2,'0');
+  let sec = (s%60).toString().padStart(2,'0');
+  return `${h}:${m}:${sec}`;
+}
+
+function toggleTimer() {
+  if(timerInterval || isCheckInActive) {
+    clearInterval(timerInterval); timerInterval = null; 
+    $('tStartBtn').textContent = translations[state.lang].timer_start; 
+    saveStudyTime();
+  } else {
+    if(!$('subjInput').disabled) { currentSubject = $('subjInput').value.trim() || 'Study'; $('subjInput').disabled = true; put('currentSubject', currentSubject); }
+    $('tStartBtn').textContent = translations[state.lang].timer_stop;
+    startTimestamp = Date.now() - (timerSeconds * 1000);
+    put('startTimestamp', startTimestamp); put('timerSeconds', timerSeconds);
+    
+    timerInterval = setInterval(() => {
+      if(isCheckInActive) return;
+      timerSeconds = Math.floor((Date.now() - startTimestamp) / 1000);
+      if($('tDisplay')) $('tDisplay').textContent = formatTime(timerSeconds);
+      put('timerSeconds', timerSeconds);
+      
+      if(timerSeconds > 0 && timerSeconds % 3600 === 0 && !isCheckInActive) {
+        triggerCheckIn();
+      }
+    }, 1000);
+  }
+}
+
+function triggerCheckIn() {
+  isCheckInActive = true;
+  $('checkInModal').classList.add('show');
+  checkInCountdown = 10;
+  $('checkTimer').textContent = checkInCountdown;
+  checkInInterval = setInterval(() => {
+    checkInCountdown--;
+    $('checkTimer').textContent = checkInCountdown;
+    if(checkInCountdown <= 0) {
+      clearInterval(checkInInterval);
+      isCheckInActive = false;
+      $('checkInModal').classList.remove('show');
+      if(timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if($('tStartBtn')) $('tStartBtn').textContent = translations[state.lang].timer_start;
+      toast('Timer stopped: No response.');
+    }
+  }, 1000);
+}
+
+function confirmCheckIn() {
+  clearInterval(checkInInterval);
+  isCheckInActive = false;
+  $('checkInModal').classList.remove('show');
+  toast('Keep going! 💪');
+}
+
+function saveStudyTime() {
+  if(timerSeconds < 60) return;
+  let today = new Date().toISOString().split('T')[0];
+  if(!state.studyLog[today]) state.studyLog[today] = {};
+  if(!state.studyLog[today][currentSubject]) state.studyLog[today][currentSubject] = 0;
+  
+  state.studyLog[today][currentSubject] += Math.floor(timerSeconds / 60);
+  put('studyLog', state.studyLog);
+  
+  if(state.lastStudyDate !== today) {
+    state.streak++; 
+    state.lastStudyDate = today;
+    put('streak', state.streak); put('lastStudyDate', today);
+  }
+  drawChart(); checkStreak();
+}
+
+// --- Planner & Sheets Routine ---
+function addTask() { let v = $('taskInput').value.trim(); if(!v) return; state.tasks.push({ text: v, done: false }); put('tasks', state.tasks); $('taskInput').value = ''; renderTasks(); }
+function renderTasks() {
+  $('tasksList').innerHTML = state.tasks.length ? '' : '<p style="font-size:12px; color:var(--text-muted);">No tasks yet.</p>';
+  state.tasks.forEach((t, i) => {
+    $('tasksList').innerHTML += `<div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border);">
+      <input type="checkbox" ${t.done?'checked':''} style="width:18px; height:18px; accent-color:var(--primary);" onchange="state.tasks[${i}].done=this.checked; put('tasks',state.tasks); renderTasks()">
+      <span style="flex:1; font-size:13px; ${t.done?'text-decoration:line-through; opacity:0.6;':''}">${t.text}</span>
+      <button style="background:none; border:none; color:var(--danger); font-size:16px;" onclick="state.tasks.splice(${i},1); put('tasks',state.tasks); renderTasks()">✕</button>
+    </div>`;
+  });
+}
+
+function addRoutine() {
+  let v = $('routineInput').value.trim(); if(!v) return;
+  if(!state.routineData[v]) { state.routineData[v] = {}; put('routineData', state.routineData); $('routineInput').value = ''; renderRoutines(); }
+}
+function renderRoutines() {
+  let tbody = $('routineTableBody'); tbody.innerHTML = '';
+  for(let habit in state.routineData) {
+    let tr = document.createElement('tr');
+    tr.innerHTML = `<td style="text-align:right; font-weight:bold;">${habit}</td>`;
+    let checkedCount = 0;
+    for(let i=0; i<7; i++) {
+      let isChecked = state.routineData[habit][i];
+      if(isChecked) checkedCount++;
+      tr.innerHTML += `<td><input type="checkbox" ${isChecked?'checked':''} onchange="state.routineData['${habit}'][${i}]=this.checked; put('routineData', state.routineData); renderRoutines();"></td>`;
+    }
+    let pct = Math.round((checkedCount / 7) * 100);
+    tr.innerHTML += `<td class="sheet-progress">${pct}%</td>`;
+    tr.innerHTML += `<td><button style="background:none; border:none; color:var(--danger);" onclick="deleteRoutine('${habit}')">✕</button></td>`;
+    tbody.appendChild(tr);
+  }
+}
+function deleteRoutine(h) { delete state.routineData[h]; put('routineData', state.routineData); renderRoutines(); }
+
+// --- Notes ---
+function saveNote() {
+  let t = $('noteTitle').value.trim(), txt = $('noteText').value.trim();
+  if(!txt) return toast('Text is empty!');
+  state.notes.unshift({ title: t || 'Untitled', text: txt, date: new Date().toLocaleDateString() });
+  put('notes', state.notes); $('noteTitle').value = ''; $('noteText').value = ''; renderNotes(); toast('Saved');
+}
+function renderNotes() {
+  $('notesList').innerHTML = state.notes.length ? '' : '<p style="font-size:12px; color:var(--text-muted);">No notes yet.</p>';
+  state.notes.forEach((n, i) => {
+    $('notesList').innerHTML += `<div class="card" style="text-align:right; margin-bottom:8px;" onclick="$('noteTitle').value='${n.title}'; $('noteText').value='${n.text}'; state.notes.splice(${i},1); put('notes',state.notes); renderNotes(); window.scrollTo(0,0);">
+      <div style="font-weight:bold; font-size:14px;">${n.title}</div>
+      <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">${n.text.substring(0,50)}...</div>
+    </div>`;
+  });
+}
+
+// --- Fixed Sharing & APK ---
+function shareApp() {
+  const shareData = {
+    title: 'HiClass | های‌کلاس',
+    text: 'بهترین ابزار هوشمند برای مطالعه و برنامه‌ریزی!',
+    url: window.location.href
+  };
+  if(navigator.share) {
+    navigator.share(shareData).catch(() => copyLink());
+  } else {
+    copyLink();
+  }
+}
+
+function copyLink() {
+  if(navigator.clipboard) { 
+    navigator.clipboard.writeText(window.location.href).then(() => toast('Link copied!')).catch(() => toast('Link: ' + window.location.href));
+  } else { toast('Link: ' + window.location.href); }
+}
+
+function downloadAPK() {
+  if(state.apkLink === '#') {
+    toast('لینک دانلود APK به زودی قرار می‌گیرد.');
+  } else {
+    window.open(state.apkLink, '_blank');
+  }
+}
+
+function resetApp() { if(confirm('Are you sure? All data will be deleted!')) { localStorage.clear(); location.reload(); } }
+
+// --- Open Tools ---
+function openTool(id) {
+  let t = toolsList.find(x => x.id === id) || {title:'Tool'};
+  $('toolTitle').textContent = state.lang === 'fa' ? t.title : t.titleEn;
+  $('toolBody').innerHTML = getToolHTML(id);
+  $('toolModal').classList.add('show');
+  wireTool(id);
+}
+function closeModal() { $('toolModal').classList.remove('show'); }
+
+function getToolHTML(id) {
+  if(id === 'calculator') return `
+    <div style="background:var(--bg); border-radius:12px; padding:16px; text-align:left; direction:ltr; font-size:24px; font-weight:900; margin-bottom:16px; overflow:auto;" id="calcDisp">0</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+      ${['7','8','9','÷','4','5','6','×','1','2','3','-','0','.','=','+','C','⌫'].map(k => `<button class="btn btn-ghost" style="padding:16px 0; font-size:18px; ${['=','+','-','×','÷'].includes(k)?'color:var(--primary);':''}" onclick="calcPress('${k}')">${k}</button>`).join('')}
+    </div>`;
+  if(id === 'converter') return `
+    <select class="input" id="convType" onchange="doConv()">
+      <option value="len">Length (cm to inch)</option>
+      <option value="mass">Weight (kg to lbs)</option>
+      <option value="temp">Temp (C to F)</option>
+    </select>
+    <input class="input" id="convVal" type="number" placeholder="Value..." oninput="doConv()">
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="convRes">Result</div>`;
+  if(id === 'geometry') return `
+    <select class="input" id="geoType">
+      <option value="rect">Rectangle</option>
+      <option value="circle">Circle</option>
+    </select>
+    <input class="input" id="geoA" type="number" placeholder="Value 1">
+    <input class="input" id="geoB" type="number" placeholder="Value 2">
+    <button class="btn" onclick="doGeo()">Calculate</button>
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="geoRes">Result</div>`;
+  if(id === 'physics') return `
+    <select class="input" id="physType">
+      <option value="speed">Speed (d/t)</option>
+      <option value="force">Force (m*a)</option>
+    </select>
+    <input class="input" id="physA" type="number" placeholder="Value 1">
+    <input class="input" id="physB" type="number" placeholder="Value 2">
+    <button class="btn" onclick="doPhys()">Calculate</button>
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="physRes">Result</div>`;
+  if(id === 'stopwatch') return `
+    <div style="font-size:48px; font-weight:900; text-align:center; margin:20px 0; direction:ltr;" id="swDisp">00:00.0</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="swStart()">Start</button>
+      <button class="btn btn-ghost" onclick="swStop()">Stop</button>
+      <button class="btn btn-ghost" onclick="swReset()">Reset</button>
+    </div>`;
+  if(id === 'quadratic') return `
+    <input class="input" id="qa" type="number" placeholder="a">
+    <input class="input" id="qb" type="number" placeholder="b">
+    <input class="input" id="qc" type="number" placeholder="c">
+    <button class="btn" onclick="solveQuad()">Solve</button>
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="qRes">Result</div>`;
+  if(id === 'bmi') return `
+    <input class="input" id="bmiH" type="number" placeholder="Height (cm)">
+    <input class="input" id="bmiW" type="number" placeholder="Weight (kg)">
+    <button class="btn" onclick="doBMI()">Calculate</button>
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="bmiRes">Result</div>`;
+  if(id === 'dictionary') return `
+    <input class="input" placeholder="English word..." oninput="searchDict(this.value)">
+    <div id="dictRes" style="margin-top:16px;"></div>`;
+  if(id === 'flashcards') return `
+    <input class="input" id="fcF" placeholder="Question">
+    <input class="input" id="fcB" placeholder="Answer">
+    <button class="btn" onclick="addCard()">Save Card</button>
+    <div id="fcList" style="margin-top:16px;"></div>`;
+  if(id === 'ruler') return `
+    <div style="background:#fff; border-radius:12px; overflow:hidden;"><canvas id="rulerCanvas" height="300"></canvas></div>
+    <p style="text-align:center; font-size:12px; margin-top:8px; color:var(--text-muted);">Draw to measure.</p>`;
+  if(id === 'paint') return `
+    <div style="background:#fff; border-radius:12px; overflow:hidden;"><canvas id="paintCanvas" height="350"></canvas></div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <input type="color" id="pColor" style="width:40px; height:40px; border:none; border-radius:8px;">
+      <button class="btn btn-ghost" onclick="clearPaint()">Clear</button>
+      <button class="btn btn-ghost" onclick="savePaint()">Save</button>
+    </div>`;
+  if(id === 'memory') return `
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Find matching pairs!</p>
+    <div id="memoryGrid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;"></div>
+    <div style="padding:16px; background:var(--bg); border-radius:12px; text-align:center; font-weight:bold; margin-top:16px;" id="memRes">Pairs: 0</div>`;
+  if(id === 'periodic') return `
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Tap an element to see info.</p>
+    <div class="ptable">
+      ${['H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Fe','Cu','Zn','Ag','Au','Hg','Pb','U','Pu','Ra'].map(e => `<div class="ptable-element" onclick="showElement('${e}')"><b>${e}</b></div>`).join('')}
+    </div>
+    <div class="el-info" id="elInfo"></div>`;
+  if(id === 'pomodoro') return `
+    <div style="font-size:48px; font-weight:900; text-align:center; margin:20px 0; color:var(--primary);" id="pomoDisp">25:00</div>
+    <button class="btn" onclick="startPomodoro()">Start 25m</button>
+    <button class="btn btn-ghost" style="margin-top:8px;" onclick="resetPomodoro()">Reset</button>`;
+  return '';
+}
+
+function wireTool(id) {
+  if(id === 'paint') initPaint();
+  if(id === 'ruler') initRuler();
+  if(id === 'flashcards') renderCards();
+  if(id === 'stopwatch') swReset();
+  if(id === 'memory') initMemory();
+  if(id === 'pomodoro') resetPomodoro();
+}
+
+// --- Tool Implementations ---
+let calcExpr = '';
+function calcPress(k) {
+  if(k === 'C') calcExpr = ''; else if(k === '⌫') calcExpr = calcExpr.slice(0,-1);
+  else if(k === '=') { try { calcExpr = String(eval(calcExpr.replace(/÷/g,'/').replace(/×/g,'*'))); } catch { calcExpr = 'Error'; } }
+  else calcExpr += k;
+  $('calcDisp').textContent = calcExpr || '0';
+}
+
+function doConv() {
+  let v = +$('convVal').value, t = $('convType').value, r = 0, u = '';
+  if(t === 'len') { r = v / 2.54; u = 'inch'; }
+  if(t === 'mass') { r = v * 2.204; u = 'lbs'; }
+  if(t === 'temp') { r = (v * 9/5) + 32; u = 'F'; }
+  $('convRes').textContent = r.toFixed(2) + ' ' + u;
+}
+
+function doGeo() {
+  let t = $('geoType').value, a = +$('geoA').value, b = +$('geoB').value, res = '';
+  if(t === 'rect') res = `Area: ${a*b} | Perimeter: ${2*(a+b)}`;
+  if(t === 'circle') res = `Area: ${(Math.PI*a*a).toFixed(2)} | Circ: ${(2*Math.PI*a).toFixed(2)}`;
+  $('geoRes').textContent = res;
+}
+
+function doPhys() {
+  let t = $('physType').value, a = +$('physA').value, b = +$('physB').value, r = 0, u = '';
+  if(t === 'speed') { r = a/b; u = 'm/s'; }
+  if(t === 'force') { r = a*b; u = 'N'; }
+  $('physRes').textContent = r.toFixed(2) + ' ' + u;
+}
+
+let swInt, swTime = 0;
+function swStart() { if(swInt) return; let start = Date.now() - swTime; swInt = setInterval(() => { swTime = Date.now() - start; $('swDisp').textContent = (Math.floor(swTime/60000)).toString().padStart(2,'0')+':'+(Math.floor((swTime%60000)/1000)).toString().padStart(2,'0')+'.'+Math.floor((swTime%1000)/100); }, 100); }
+function swStop() { clearInterval(swInt); swInt = null; }
+function swReset() { swStop(); swTime = 0; $('swDisp').textContent = '00:00.0'; }
+
+function solveQuad() {
+  let a = +$('qa').value, b = +$('qb').value, c = +$('qc').value;
+  if(!a) return $('qRes').textContent = 'a cannot be 0';
+  let d = b*b - 4*a*c;
+  $('qRes').textContent = d < 0 ? 'No real roots' : d === 0 ? `x = ${(-b/(2*a)).toFixed(2)}` : `x₁ = ${((-b+Math.sqrt(d))/(2*a)).toFixed(2)} | x₂ = ${((-b-Math.sqrt(d))/(2*a)).toFixed(2)}`;
+}
+
+function doBMI() {
+  let h = +$('bmiH').value / 100, w = +$('bmiW').value;
+  $('bmiRes').textContent = h > 0 ? (w/(h*h)).toFixed(1) : 'Error';
+}
+
+const dictData = { "apple":"سیب", "book":"کتاب", "school":"مدرسه", "learn":"یادگیری", "study":"مطالعه", "math":"ریاضی", "science":"علم", "hello":"سلام", "water":"آب", "friend":"دوست", "teacher":"معلم", "student":"دانش‌آموز", "home":"خانه", "car":"ماشین", "tree":"درخت", "sun":"خورشید", "moon":"ماه", "star":"ستاره", "good":"خوب", "bad":"بد", "fast":"سریع", "slow":"آهسته", "happy":"خوشحال", "sad":"غمگین", "big":"بزرگ", "small":"کوچک" };
+function searchDict(q) {
+  q = q.toLowerCase().trim();
+  if(!q) return $('dictRes').innerHTML = '';
+  let res = dictData[q] ? `<div class="card" style="text-align:right;"><b>${q}</b> : ${dictData[q]}</div>` : `<p style="font-size:12px; color:var(--danger);">Not found.</p>`;
+  $('dictRes').innerHTML = res;
+}
+
+let cards = get('cards', []);
+function addCard() {
+  let f = $('fcF').value, b = $('fcB').value; if(!f || !b) return;
+  cards.push({f,b}); put('cards', cards); $('fcF').value = ''; $('fcB').value = ''; renderCards();
+}
+function renderCards() {
+  $('fcList').innerHTML = cards.map((c, i) => `
+    <div class="card" style="text-align:right; margin-bottom:8px;" onclick="this.querySelector('div:last-child').style.display = this.querySelector('div:last-child').style.display === 'none' ? 'block' : 'none'">
+      <div style="font-weight:bold; color:var(--primary);">${c.f}</div>
+      <div style="display:none; margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">${c.b}</div>
+    </div>
+  `).join('');
+}
+
+function initPaint() {
+  let c = $('paintCanvas'), ctx = c.getContext('2d'); c.width = c.offsetWidth; c.height = 350;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+  let drawing = false;
+  c.onpointerdown = e => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
+  c.onpointermove = e => { if(drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.strokeStyle = $('pColor').value; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke(); } };
+  c.onpointerup = () => drawing = false;
+}
+function clearPaint() { let c = $('paintCanvas'), ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height); }
+function savePaint() { let a = document.createElement('a'); a.download = 'HiClass-Paint.png'; a.href = $('paintCanvas').toDataURL(); a.click(); }
+
+function initRuler() {
+  let c = $('rulerCanvas'), ctx = c.getContext('2d'); c.width = c.offsetWidth; c.height = 300;
+  let p1 = null, p2 = null;
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    if(p1 && p2) {
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 2; ctx.stroke();
+      let dist = Math.hypot(p2.x-p1.x, p2.y-p1.y).toFixed(1);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px Tahoma'; ctx.fillText(dist + ' px', (p1.x+p2.x)/2, (p1.y+p2.y)/2 - 10);
+    }
+  }
+  c.onpointerdown = e => { p1 = {x:e.offsetX, y:e.offsetY}; p2 = null; };
+  c.onpointermove = e => { if(p1) { p2 = {x:e.offsetX, y:e.offsetY}; draw(); } };
+  c.onpointerup = () => {};
+}
+
+// --- Memory Game ---
+let memCards = [], memOpened = [], memMatched = 0, memLock = false;
+function initMemory() {
+  const emojis = ['🍎','🍌','🍇','🍓','🍒','🍑','🍍','🥝'];
+  memCards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+  memOpened = []; memMatched = 0; memLock = false;
+  let el = $('memoryGrid');
+  el.innerHTML = '';
+  memCards.forEach((v, i) => {
+    let b = document.createElement('button');
+    b.className = 'btn btn-ghost'; b.style.cssText = 'height:60px; font-size:24px; padding:0;';
+    b.textContent = '?';
+    b.onclick = () => {
+      if(memLock || b.dataset.done || memOpened.includes(i)) return;
+      b.textContent = v; memOpened.push(i);
+      if(memOpened.length === 2) {
+        memLock = true;
+        setTimeout(() => {
+          if(memCards[memOpened[0]] === memCards[memOpened[1]]) {
+            memOpened.forEach(j => { el.children[j].dataset.done = '1'; el.children[j].style.opacity = '0.3'; });
+            memMatched++; $('memRes').textContent = 'Pairs: ' + memMatched + '/8';
+            if(memMatched === 8) toast('You won! 🎉');
+          } else {
+            memOpened.forEach(j => el.children[j].textContent = '?');
+          }
+          memOpened = []; memLock = false;
+        }, 600);
+      }
+    };
+    el.appendChild(b);
+  });
+}
+
+// --- Periodic Table ---
+const elementsData = {
+  'H': {name:'Hydrogen (هیدروژن)', num:1, mass:'1.008', group:'Nonmetal'},
+  'He': {name:'Helium (هلیوم)', num:2, mass:'4.0026', group:'Noble Gas'},
+  'Li': {name:'Lithium (لیتیوم)', num:3, mass:'6.94', group:'Alkali Metal'},
+  'Be': {name:'Beryllium (بریلیوم)', num:4, mass:'9.0122', group:'Alkaline Earth'},
+  'B': {name:'Boron (بور)', num:5, mass:'10.81', group:'Metalloid'},
+  'C': {name:'Carbon (کربن)', num:6, mass:'12.011', group:'Nonmetal'},
+  'N': {name:'Nitrogen (نیتروژن)', num:7, mass:'14.007', group:'Nonmetal'},
+  'O': {name:'Oxygen (اکسیژن)', num:8, mass:'15.999', group:'Nonmetal'},
+  'F': {name:'Fluorine (فلوئور)', num:9, mass:'18.998', group:'Halogen'},
+  'Ne': {name:'Neon (نئون)', num:10, mass:'20.180', group:'Noble Gas'},
+  'Na': {name:'Sodium (سدیم)', num:11, mass:'22.990', group:'Alkali Metal'},
+  'Mg': {name:'Magnesium (منیزیم)', num:12, mass:'24.305', group:'Alkaline Earth'},
+  'Al': {name:'Aluminum (آلومینیوم)', num:13, mass:'26.982', group:'Post-transition'},
+  'Si': {name:'Silicon (سیلیکون)', num:14, mass:'28.085', group:'Metalloid'},
+  'P': {name:'Phosphorus (فسفر)', num:15, mass:'30.974', group:'Nonmetal'},
+  'S': {name:'Sulfur (گوگرد)', num:16, mass:'32.06', group:'Nonmetal'},
+  'Cl': {name:'Chlorine (کلر)', num:17, mass:'35.45', group:'Halogen'},
+  'Ar': {name:'Argon (آرگون)', num:18, mass:'39.948', group:'Noble Gas'},
+  'K': {name:'Potassium (پتاسیم)', num:19, mass:'39.098', group:'Alkali Metal'},
+  'Ca': {name:'Calcium (کلسیم)', num:20, mass:'40.078', group:'Alkaline Earth'},
+  'Fe': {name:'Iron (آهن)', num:26, mass:'55.845', group:'Transition Metal'},
+  'Cu': {name:'Copper (مس)', num:29, mass:'63.546', group:'Transition Metal'},
+  'Zn': {name:'Zinc (روی)', num:30, mass:'65.38', group:'Transition Metal'},
+  'Ag': {name:'Silver (نقره)', num:47, mass:'107.87', group:'Transition Metal'},
+  'Au': {name:'Gold (طلا)', num:79, mass:'196.97', group:'Transition Metal'},
+  'Hg': {name:'Mercury (جیوه)', num:80, mass:'200.59', group:'Transition Metal'},
+  'Pb': {name:'Lead (سرب)', num:82, mass:'207.2', group:'Post-transition'},
+  'U': {name:'Uranium (اورانیوم)', num:92, mass:'238.03', group:'Actinide'},
+  'Pu': {name:'Plutonium (پلوتونیوم)', num:94, mass:'244', group:'Actinide'},
+  'Ra': {name:'Radium (رادیوم)', num:88, mass:'226', group:'Alkaline Earth'}
+};
+
+function showElement(symbol) {
+  let d = elementsData[symbol];
+  if(!d) return;
+  let el = $('elInfo');
+  el.innerHTML = `<h4>${d.name}</h4><p><b>Symbol:</b> ${symbol}<br><b>Atomic Number:</b> ${d.num}<br><b>Atomic Mass:</b> ${d.mass}<br><b>Category:</b> ${d.group}</p>`;
+  el.classList.add('show');
+}
+
+// --- Pomodoro ---
+let pomoInt, pomoSec = 25 * 60;
+function resetPomodoro() {
+  clearInterval(pomoInt); pomoInt = null; pomoSec = 25 * 60;
+  if($('pomoDisp')) $('pomoDisp').textContent = '25:00';
+}
+function startPomodoro() {
+  if(pomoInt) return;
+  pomoInt = setInterval(() => {
+    pomoSec--;
+    let m = Math.floor(pomoSec / 60).toString().padStart(2,'0');
+    let s = (pomoSec % 60).toString().padStart(2,'0');
+    if($('pomoDisp')) $('pomoDisp').textContent = `${m}:${s}`;
+    if(pomoSec <= 0) { clearInterval(pomoInt); pomoInt = null; toast('Pomodoro finished! Take a break.'); }
+  }, 1000);
+}
+
+// --- Init ---
+function init() {
+  document.body.dataset.theme = state.theme;
+  document.body.classList.toggle('dark', state.dark);
+  $('darkBtn').textContent = state.dark ? '☀️' : '🌙';
+  
+  setLang(state.lang);
+  
+  if(!state.name) {
+    $('onboardingModal').classList.add('show');
+  }
+  
+  renderTools(); renderTasks(); renderRoutines(); renderNotes(); drawChart(); checkStreak();
+  
+  // Check if timer was running
+  if(state.startTimestamp > 0) {
+    timerSeconds = Math.floor((Date.now() - state.startTimestamp) / 1000);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && state.startTimestamp > 0 && timerInterval) {
+    timerSeconds = Math.floor((Date.now() - startTimestamp) / 1000);
+    if($('tDisplay')) $('tDisplay').textContent = formatTime(timerSeconds);
+  }
+});
+
+init();
+</script>
+</body>
+</html>
