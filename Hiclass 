@@ -310,7 +310,7 @@ const translations = {
     welcome: "به های‌کلاس خوش اومدی!", welcome_sub: "دوست داری چی صدات کنیم؟", start: "شروع کنیم",
     greeting: "سلام! 👋", hero_desc: "به نسل جدید ابزارهای مطالعه خوش اومدی. اینجا همه‌چیز برای یک درس خوندن هوشمند آماده‌ست.",
     streak_title: "زنجیره مطالعه تو", streak_sub: "امروز هم به هدفت نزدیک شدی!", main_tools: "ابزارهای اصلی",
-    tool_timer: "تایمر مطالعه", tool_calc: "ماشین‌حساب", tool_memory: "بازی حافظه", tool_paint: "تخته سیاه", tool_periodic: "جدول تناوبی",
+    tool_timer: "تایمر مطالعه", tool_calc: "ماشین‌ حساب", tool_memory: "بازی حافظه", tool_paint: "تخته سیاه", tool_periodic: "جدول تناوبی",
     study_status: "وضعیت مطالعه", this_week: "این هفته", more_tools: "ابزارهای بیشتر",
     nav_home: "خانه", nav_planner: "برنامه", nav_notes: "دفتر", nav_settings: "تنظیمات",
     today_tasks: "کارهای امروز", task_ph: "یک هدف...", routine_title: "روتین‌های هفتگی", routine_desc: "عادت‌هایت را بنویس، هر روز تیک بزن و پیشرفت هفتگی را ببین.", routine_ph: "عادت جدید...", habit: "عادت", progress: "پیشرفت",
